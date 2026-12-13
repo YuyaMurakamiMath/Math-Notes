@@ -5,3 +5,7 @@
 ここでは、それらのノートをAIの助けを借りてTeX化したものを公開します。
 
 初学者向けの解説や体系的な教科書を目指したものではなく、僕なりの数学の理解を記録したものです。
+
+## ノート一覧
+
+- [Twisted homology（PDF）](twisted-homology/twisted-homology.pdf)

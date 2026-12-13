@@ -1,0 +1,149 @@
+% 図の共通設定
+\tikzset{
+	note/.style={baseline=(current bounding box.center),font=\small,draw=NoteInk,
+		text=NoteInk,line cap=round,line join=round,line width=.75pt,>=Stealth},
+	pt/.style={circle,fill=NoteInk,draw=none,inner sep=1.55pt},
+	edge/.style={draw=NoteBlue,line width=1pt},
+	atpos/.style={postaction={decorate},decoration={markings,
+		mark=at position #1 with {\arrow{Stealth[length=2.15mm,width=1.7mm]}}}},
+	flow/.style={edge,atpos=.57},
+	cut/.style={draw=NoteGreen,densely dashed},
+	lift/.style={draw=NoteMauve,line width=1.35pt},
+	pw/.style={w={#1},callout pointer shorten=-1.7pt},
+	w/.style={rectangle callout,rounded corners=2.4pt,callout pointer width=4pt,minimum width=5.6mm,minimum height=4.9mm,draw=NoteMauve,fill=white,text=NoteMauve,
+		callout absolute pointer={#1},inner xsep=4pt,inner ysep=2.3pt,font=\small},
+}
+\newcommand{\markedDisk}{%
+	\draw (0,0) circle (1.75);
+	\foreach \x/\i in {-1.08/1,-.31/2,1.08/n}
+		\node[pt,label=above:$x_{\i}$] at (\x,0) {};
+	\node at (.37,0) {$\cdots$};
+	\node[pt,label=below:$x_0$] at (0,-1.75) {};
+}
+\newcommand{\cutDisk}{%
+	\draw (0,0) circle (1.55);
+	\foreach \x in {-.9,0,.9}{
+		\draw[cut] (\x,0) -- (\x,{sqrt(1.55^2-(\x)^2)});
+		\node[pt] at (\x,0) {};
+	}
+}
+\newcommand{\crossing}[1]{%
+	\begin{tikzpicture}[note]
+		\draw[cut] (0,-.38) node[pt] {} -- (0,.38);
+		\draw[lift,->] (#1.48,0) -- ({-1*(#1.48)},0);
+	\end{tikzpicture}%
+}
+% 各階の輪郭と, 隠線に切り替わる位置を同じ楕円から求める.
+\tikzset{declare function={rimheight(\u)=.8*sqrt(max(0,1-(\u/2.45)^2));}}
+\newcommand{\floors}[3]{%
+	\begin{scope}[visibleedge/.style={draw=NoteBlue,line width=.88pt,line cap=butt},
+		hiddenedge/.style={draw=NoteBlue!68!white,dash pattern=on 1.8pt off 1.9pt,line width=.65pt,line cap=butt}]
+		\foreach \h/\dx/\lab in {0/.26/{#1},2.35/-.26/{#2}}{
+			\begin{scope}[shift={(0,\h)}]
+				\fill[NoteBlue!5!white] (0,0) ellipse (2.45 and .8);
+				\node[right] at (2.7,0) {$\lab$階};
+				\foreach \x [count=\j,remember=\x as \prev (initially -3)] in {#3}{
+					\pgfmathsetmacro{\p}{\x+\dx}
+					\pgfmathsetmacro{\leftangle}{acos((\p-.26)/2.45)}
+					\pgfmathsetmacro{\rightangle}{acos((\p+.74)/2.45)}
+					\ifnum\j=1
+						\def\startangle{180}
+					\else
+						\pgfmathsetmacro{\startangle}{acos((\prev+\dx+.74)/2.45)}
+					\fi
+					\draw[visibleedge] (\startangle:2.45 and .8)
+						arc[start angle=\startangle,end angle=\leftangle,x radius=2.45,y radius=.8];
+					\draw[hiddenedge] (\leftangle:2.45 and .8)
+						arc[start angle=\leftangle,end angle=\rightangle,x radius=2.45,y radius=.8];
+					\ifdim\x pt>0pt
+						\draw[visibleedge] (\rightangle:2.45 and .8)
+							arc[start angle=\rightangle,end angle=0,x radius=2.45,y radius=.8];
+					\fi
+					\begin{scope}[shift={(\p,0)}]
+						\pgfmathsetmacro{\back}{rimheight(\p+.74)}
+						\pgfmathsetmacro{\slope}{-.64*(\p+.74)/(2.45*2.45*\back)}
+						\draw[hiddenedge] (0,0) .. controls (.21,-.08) and (.26,-.23) .. (.26,-.42);
+						\draw[hiddenedge] (.22,{rimheight(\p+.22)})
+							.. controls (.62,{rimheight(\p+.22)-.08}) and (.74,.24) .. (.74,-.16);
+						\foreach \b/\start in {.26/-.42,.74/-.16}{
+							\coordinate (seam) at (\b,{-rimheight(\p+\b)});
+							\draw[hiddenedge] (\b,\start) -- (seam);
+							\draw[visibleedge] (seam) -- (\b,-1.21);
+						}
+						\draw[visibleedge] (0,0) .. controls (-.25,.1) and (-.26,.28) .. (-.26,.68) -- (-.26,1.14);
+						\draw[visibleedge] (.74,\back) .. controls (.32,{\back-.42*\slope}) and (.22,.92) .. (.22,1.14);
+						\node[pt] at (0,0) {};
+					\end{scope}
+				}
+				\draw[visibleedge] (-2.45,0) arc[start angle=180,end angle=360,x radius=2.45,y radius=.8];
+			\end{scope}
+		}
+	\end{scope}
+}
+\newcommand{\spiralPath}[1]{%
+	\begin{scope}[shift={(#1,0)}]
+		\draw[lift,atpos=.46] (.24,-.41) node[pt,fill=NoteMauve] {}
+			.. controls (.71,-.44) and (1.03,-.04) .. (.79,.24)
+			.. controls (.56,.49) and (.32,.32) .. (.32,.86);
+		\draw[lift,atpos=.53] (.32,.86) -- (.32,{2.35-rimheight(#1+.32)});
+		\draw[lift,dashed] (.32,{2.35-rimheight(#1+.32)}) -- (.32,2.29)
+			.. controls (.32,2.65) and (-.18,2.73) .. (-.64,2.57);
+		\draw[lift,atpos=.46] (-.64,2.57)
+			.. controls (-1.02,2.36) and (-.82,2.01) .. (-.28,1.94) node[pt,fill=NoteMauve] {};
+	\end{scope}
+}
+
+\newcommand{\triangleEdges}{%
+	\coordinate (A) at (0,0);
+	\coordinate (B) at (2,0);
+	\coordinate (C) at (1.15,1.55);
+	\draw[flow] (A) to[bend right=15] coordinate[pos=0.16] (rootAB) (B);
+	\draw[flow] (A) to[bend left=13] coordinate[pos=0.16] (rootAC) (C);
+	\draw[flow] (B) to[bend right=22] coordinate[pos=0.16] (rootBC) (C);
+	\foreach \v in {A,B,C} \node[pt] at (\v) {};
+}
+\newcommand{\face}{%
+	\fill[NoteGreen!16!white] (0,0) to[bend right=15] (2,0)
+		to[bend right=22] (1.15,1.55) to[bend right=13] (0,0);
+	\triangleEdges
+}
+\newcommand{\weightsOnFace}[3]{%
+	\node[pw={(rootAC)}] at (-.42,.86) {$#1$};
+	\node[pw={(rootAB)}] at (.43,-.72) {$#2$};
+	\node[pw={(rootBC)},anchor=west] at (2.3,.6) {$#3$};
+}
+
+\newcommand{\polyEdges}{%
+	\coordinate (P) at (0,1.22);
+	\coordinate (Q) at (1.05,2.18);
+	\draw[flow] (0,0) node[pt] {} -- node[right] {$\alpha$} (P) node[pt] {};
+	\draw[flow] (Q) node[pt] {} -- (2.22,2.18) node[pt] {};
+	\draw[flow] (0,0) -- node[above] {$\delta$} (2.22,.33) node[pt] {};
+	\draw[flow] (2.22,.33) -- coordinate[pos=0.16] (rootRight) (2.22,2.18);
+	\node[w={(0,.24)}] at (-.7,.05) {$-s$};
+	\node[w={(.37,.04)}] at (.55,-.56) {$s$};
+	\node[pw={(rootRight)}] at (3.73,.91) {$L(\delta)(s)$};
+}
+
+% 切断線を越える2単体とその境界
+\newcommand{\liftedFace}[1]{%
+	\begin{scope}[shift={(-1.06,0)}]
+		\coordinate (u) at (.72,-.39);
+		\coordinate (v) at (-.9,2.56);
+		\coordinate (w) at (-.69,1.99);
+		\def\outerArc{.. controls (1.15,.35) and (.39,.23) .. (.39,.9) -- (.39,{2.35-rimheight(-1.06+.39)})}
+		\def\innerArc{.. controls (.66,.13) and (.14,.04) .. (.14,.85) -- (.14,{2.35-rimheight(-1.06+.14)})}
+		\ifdim #1pt=0pt
+			\fill[NoteMauve!28!white] (u) \outerArc -- (.14,{2.35-rimheight(-1.06+.14)}) -- (.14,.85)
+				.. controls (.14,.04) and (.66,.13) .. cycle;
+			\fill[NoteMauve!28!white] (v) to[bend right=18] (w) to[bend left=22] (-.45,2.48) -- cycle;
+		\fi
+		\draw[lift,atpos=.33] (u) \outerArc;
+		\draw[lift,atpos=.47] (u) \innerArc;
+		\draw[lift,dashed] (.39,{2.35-rimheight(-1.06+.39)}) .. controls (.39,2.64) and (.25,2.94) .. (v);
+		\draw[lift,dashed] (.14,{2.35-rimheight(-1.06+.14)}) .. controls (.14,2.32) and (-.16,2.57) .. (-.45,2.48);
+		\draw[lift] (-.45,2.48) to[bend right=22] (w);
+		\draw[lift,atpos=.6] (v) to[bend right=18] (w);
+		\foreach \p in {u,v,w} \node[pt,fill=NoteMauve] at (\p) {};
+	\end{scope}
+}
