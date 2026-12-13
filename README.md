@@ -9,3 +9,4 @@
 ## ノート一覧
 
 - [Twisted homology](twisted-homology/twisted-homology.pdf)
+- [Bernoulli多項式のumbral calculusとEuler–Maclaurinの和公式の一般化](umbral-calculus/umbral-calculus.pdf)

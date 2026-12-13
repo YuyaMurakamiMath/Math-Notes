@@ -1,0 +1,340 @@
+% !TeX program = lualatex
+\documentclass[10pt,a4paper,oneside]{ltjsarticle}
+\usepackage[marginparwidth=0pt,margin=25truemm]{geometry}
+\usepackage{mypackage,mycommand}
+\usepackage[luatex,pdfencoding=auto,hypertexnames=false]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theoremcounter}{}[section]
+\newtheorem{exercisecounter}{}[section]
+\usepackage{mytheoremcolor}
+\usepackage{myprogram}
+\setlist{nosep,leftmargin=*}
+\setlist[enumerate,1]{label=(\arabic*)}
+\raggedbottom
+
+\begin{document}
+
+\title{\fontsize{21pt}{29pt}\selectfont Bernoulli多項式のumbral calculusと\\Euler--Maclaurinの和公式の一般化}
+\author{村上友哉}
+\date{\today}
+\maketitle
+
+\begin{aim*}
+	Bernoulli多項式やEuler--Maclaurinの和公式を関数解析の観点から一般化する.
+\end{aim*}
+
+\begingroup
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\setlength{\abovedisplayshortskip}{1pt}
+\setlength{\belowdisplayshortskip}{2pt}
+
+% --------------------------------------------------------------------------
+\section{Umbral calculus}
+% --------------------------------------------------------------------------
+
+\begin{dfn}[Bernoulli多項式]
+	\centering$\displaystyle\sum_{m=0}^\infty B_m(x)\frac{t^m}{m!}\coloneqq\frac{t}{e^t-1}e^{xt}.$
+\end{dfn}
+
+\begin{prop}[Umbral calculus]\label{prop:bernoulli}
+	\centering$\displaystyle B_m'(x)=mB_{m-1}(x)\ (m>0),\qquad
+		B_m(x+y)=\sum_{k=0}^m\binom{m}{k}B_k(x)y^{m-k}\ (m\geq 0).$
+\end{prop}
+
+\noindent cf.\quad $\displaystyle (x^m)'=mx^{m-1},\qquad (x+y)^m=\sum_{k=0}^m\binom{m}{k}x^ky^{m-k}.$
+
+\begin{dfn}[Euler多項式]
+	\centering$\displaystyle\sum_{m=0}^\infty E_m(x)\frac{t^m}{m!}\coloneqq\frac{2}{e^t+1}e^{xt}.$
+\end{dfn}
+
+\begin{prop}\label{prop:euler}
+	$(E_m(x))_{m=0}^\infty$もumbral calculusをみたす.
+\end{prop}
+\endgroup
+
+\newpage
+\begingroup
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+\begin{que}\label{que:unify}
+	\zcref{prop:bernoulli}と\zcref{prop:euler}を統一的に示せるか?
+\end{que}
+
+\begin{que}\label{que:generalize}
+	Umbral calculusをみたす多項式族を一般的に定義できるか?
+\end{que}
+
+\noindent$\rightsquigarrow$ Yes!
+
+\begin{idea*}
+	$\bbC$線型写像
+	\[
+		\scrA^B\colon\bbC[x]\xrightarrow{\sim}\bbC[x],\quad B_m(x)\longmapsto x^m
+		\qquad(\scrA^E\colon E_m(x)\longmapsto x^m)
+	\]
+	が微分作用素$\frac{d}{dx}$およびシフト作用素$\scrS_y\colon f(x)\mapsto f(x+y)$ ($y\in\bbC$) と可換であることを示せば,
+	\[
+		\begin{tikzcd}[column sep=huge,row sep=8mm]
+			B_m(x) \arrow[d,mapsto,"\frac{d}{dx}"'] & x^m \arrow[l,mapsto,"{(\scrA^B)^{-1}}"'] \arrow[d,mapsto,"\frac{d}{dx}"]\\
+			B_m'(x)=mB_{m-1}(x) & mx^{m-1} \arrow[l,mapsto,"{(\scrA^B)^{-1}}"]
+		\end{tikzcd}
+	\]
+	\[
+		\begin{tikzcd}[column sep=huge,row sep=8mm]
+			B_m(x) \arrow[d,mapsto,"\scrS_y"'] & x^m \arrow[l,mapsto,"{(\scrA^B)^{-1}}"'] \arrow[d,mapsto,"\scrS_y"]\\
+			\displaystyle B_m(x+y)=\sum_{k=0}^m\binom{m}{k}B_k(x)y^{m-k}
+				& \displaystyle (x+y)^m=\sum_{k=0}^m\binom{m}{k}x^ky^{m-k} \arrow[l,mapsto,"{(\scrA^B)^{-1}}"]
+		\end{tikzcd}
+	\]
+\end{idea*}
+
+\begin{lem}
+	\[
+		\scrA^B f(x)=\int_0^1 f(x+y)\,dy,\qquad
+		\scrA^E f(x)=\frac12\bigl(f(x)+f(x+1)\bigr).
+	\]
+	$\rightsquigarrow$ 可換性が従う.
+	\quad \zcref{que:unify}を解決!
+\end{lem}
+
+\begin{proof}
+	右辺を$\widetilde{\scrA}^B$, $\widetilde{\scrA}^E$とおくと,
+	\begin{align}
+		\sum_{m=0}^\infty\widetilde{\scrA}^B[B_m(x)]\frac{t^m}{m!}
+		&=\widetilde{\scrA}^B\left[\sum_{m=0}^\infty B_m(x)\frac{t^m}{m!}\right]\\
+		&=\widetilde{\scrA}^B\left[\frac{t}{e^t-1}e^{xt}\right]
+		=\frac{t}{e^t-1}\widetilde{\scrA}^B[e^{xt}]\\
+		&=\frac{t}{e^t-1}\int_0^1 e^{(x+y)t}\,dy
+		=\frac{t}{e^t-1}e^{xt}\left[\frac{e^{yt}}{t}\right]_{y=0}^1\\
+		&=\frac{t}{e^t-1}e^{xt}\cdot\frac{e^t-1}{t}
+		=e^{xt}=\sum_{m=0}^\infty x^m\frac{t^m}{m!},\\
+		\sum_{m=0}^\infty\widetilde{\scrA}^E[E_m(x)]\frac{t^m}{m!}
+		&=\widetilde{\scrA}^E\left[\frac{2}{e^t+1}e^{xt}\right]
+		=\frac{2}{e^t+1}\cdot\frac{e^{xt}+e^{(x+1)t}}{2}=e^{xt}.\qedhere
+	\end{align}
+\end{proof}
+\endgroup
+
+\newpage
+% --------------------------------------------------------------------------
+\section{Bernoulli多項式の一般化}\label{sec:generalization}
+% --------------------------------------------------------------------------
+
+\begin{idea*}[Strodt, Borwein--Calkin--Manna]
+	\begin{align}
+		\scrA^B f(x)&=\int_\R f(x+y)\,\mathbbm{1}_{[0,1)}(y)\,dy,\\
+		\scrA^E f(x)&=\int_\R f(x+y)\,\frac12\bigl(\delta(y)+\delta(y-1)\bigr)\,dy.
+	\end{align}
+	ただし$\delta(y)$はDiracの$\delta$関数.
+	\[
+		\int_\R f(y)\delta(y)\,dy=f(0).
+	\]
+
+	\noindent$\rightsquigarrow$ $\R$上の測度$p(y)\,dy$を取り
+	\[
+		\scrA f(x)\coloneqq\int_\R f(x+y)p(y)\,dy
+	\]
+	とおく.
+
+	\medskip
+	\noindent$\rightsquigarrow$ $\scrA$は$\dfrac{d}{dx}$, $\scrS_y$と可換.
+\end{idea*}
+
+\begin{dfn}[モーメント母関数と一般化Bernoulli多項式]
+	$p(y)\,dy$を$\R$上の確率測度であって,
+	\[
+		\int_\R |y|^m p(y)\,dy<\infty\qquad(m\in\Z_{\geq 0})
+	\]
+	をみたすものとする.
+	モーメント母関数$M(t)$を形式的冪級数として
+	\[
+		M(t)\coloneqq\int_\R e^{yt}p(y)\,dy
+		\coloneqq\sum_{m=0}^\infty\left(\int_\R y^m p(y)\,dy\right)\frac{t^m}{m!}
+		\in\bbC[[t]]
+	\]
+	と定める.
+	$M(0)=1$なので, 次の等式で$B_m^p(x)\in\bbC[x]$を定めることができる.
+	\[
+		\sum_{m=0}^\infty B_m^p(x)\frac{t^m}{m!}\coloneqq\frac{e^{xt}}{M(t)}.
+	\]
+\end{dfn}
+
+\begin{align}
+	\sum_{m=0}^\infty\scrA[B_m^p(x)]\frac{t^m}{m!}
+	&=\scrA\left[\frac{e^{xt}}{M(t)}\right]\\
+	&=\frac{1}{M(t)}\int_\R e^{(x+y)t}p(y)\,dy\\
+	&=\frac{e^{xt}M(t)}{M(t)}=e^{xt}.
+\end{align}
+
+\noindent$\rightsquigarrow$ $\scrA[B_m^p(x)]=x^m$.
+
+\medskip
+\noindent$\rightsquigarrow$ $(B_m^p(x))_{m=0}^\infty$はumbral calculusをみたす.
+
+
+
+\medskip
+\noindent\textbf{\zcref{que:generalize}を解決!}
+
+\newpage
+% --------------------------------------------------------------------------
+\section{Euler--Maclaurinの和公式の一般化}
+% --------------------------------------------------------------------------
+
+\begin{prop}[Euler--Maclaurinの和公式]
+	任意の$C^\infty$関数$f\colon\R\to\bbC$, $a,b\in\Z$ ($a<b$), $0<\alpha<1$, $M\in\Z_{>0}$に対し,
+	\begin{align}
+		\sum_{n=a}^{b-1}f(n+\alpha)
+		&=\int_a^b f(y)\,dy\\
+		&\quad+\sum_{m=1}^{M}\frac{B_m(\alpha)}{m!}
+			\bigl(f^{(m-1)}(b)-f^{(m-1)}(a)\bigr)\\
+		&\quad+\frac{(-1)^{M-1}}{M!}\int_a^b f^{(M)}(y)\widetilde B_M(y-\alpha)\,dy.
+	\end{align}
+	ただし$\widetilde B_m(x)\coloneqq B_m(x-\lfloor x\rfloor)$.
+\end{prop}
+
+\begin{thm}[Euler--Booleの和公式]
+	\begin{align}
+		&\sum_{n=a}^{b-1}(-1)^nf(n+\alpha)\\
+		&\quad=\frac12\sum_{m=0}^{M-1}\frac{E_m(\alpha)}{m!}
+			\bigl((-1)^{b-1}f^{(m)}(b)+(-1)^af^{(m)}(a)\bigr)\\
+		&\qquad+\frac{1}{2(M-1)!}\int_a^b f^{(M)}(y)\widetilde E_{M-1}(\alpha-y)\,dy.
+	\end{align}
+	ただし$\widetilde E_m(x)\coloneqq(-1)^{\lfloor x\rfloor}E_m(x-\lfloor x\rfloor)$.
+\end{thm}
+
+\medskip
+\begin{que}
+	これらの\textbf{共通}の一般化はあるか?
+	\qquad$\rightsquigarrow$ Yes!
+\end{que}
+
+\medskip
+\begin{thm}[一般化Euler--Maclaurin和公式]\label{thm:generalized}
+	$M=1$はBorwein--Calkin--Manna, 一般の$M$は黒木による.
+
+	\zcref{sec:generalization}の$p(x)\,dx$に対し, 以下の積分が絶対収束するとき,
+	\begin{align}
+		f(x+\alpha)
+		&=\sum_{m=0}^{M-1}\frac{B_m^p(\alpha)}{m!}
+			\int_\R f^{(m)}(x+y)p(y)\,dy\\
+		&\quad+\int_\R f^{(M)}(x+y)K_M(\alpha,y)\,dy.
+	\end{align}
+	ただし
+	\begin{align}
+		K_1(\alpha,y)&\coloneqq\int_{(-\infty,y]}p(y')\,dy'-\mathbbm{1}_{[0,\infty)}(y-\alpha),\\
+		K_m(\alpha,y)&\coloneqq\int_\R K_1(\alpha,y')K_{m-1}(y',y)\,dy'.
+	\end{align}
+\end{thm}
+
+\newpage
+\begin{rem}
+	\begin{enumerate}[itemsep=8pt]
+		\item $p(x)=\mathbbm{1}_{[0,1)}(x)$
+			\quad$\rightsquigarrow$ $a=0$, $b=1$のときのEuler--Maclaurinの和公式\\
+			\quad$\rightsquigarrow$ 一般のEuler--Maclaurinの和公式.
+		\item $p(x)=\dfrac12\bigl(\delta(x)+\delta(x-1)\bigr)$
+			\quad$\rightsquigarrow$ $a=0$, $b=1$のときのEuler--Booleの和公式\\
+			$\rightsquigarrow$ 一般のEuler--Booleの和公式.
+		\item $p(x)=\delta(x)$
+			\quad$\rightsquigarrow$ Taylorの定理.
+			\quad このとき$B_m^p(x)=x^m$.
+	\end{enumerate}
+\end{rem}
+
+% --------------------------------------------------------------------------
+\section{和公式の探求}
+% --------------------------------------------------------------------------
+
+\begin{que}
+	与えられた$p(x)$に対応する「和公式」は何か?
+	\quad \zcref{thm:generalized}では不十分.
+\end{que}
+
+\begin{fix*}
+	$+\infty$で各階の導関数とともに急減少する関数のFréchet空間
+	\[
+		\calF\coloneqq\{f\in C^\infty(\R,\bbC)\mid q_{j,N,\ell}(f)<\infty\quad(\forall j,N,\ell\in\Z_{\geq0})\}
+	\]
+	を考える.
+	ただし半ノルムは$q_{j,N,\ell}(f)\coloneqq\sup_{x\geq-\ell}(1+|x|)^N|f^{(j)}(x)|$とする.
+\end{fix*}
+
+\begin{thm}[M.]\label{thm:operator}
+	$T\colon\calF\to\calF$を微分, シフト作用素と可換な連続$\bbC$線型同型とし,
+	\[
+		T(e^{tx})=\lambda(t)e^{tx}\quad(\Re t<0,\ |t|\ll1),\qquad
+		\lambda(t)\in 1+t\bbC\{t\}
+	\]
+	とする.
+	$p\coloneqq(T^{-1})^*\delta_0$がコンパクトな台をもつ確率測度であるとき, $f\in\calF$に対して次が成り立つ.
+	ここで$T^*$は連続双対上の転置作用素とする.
+	\begin{enumerate}[itemsep=6pt]
+		\item $\displaystyle\sum_{m=0}^\infty B_m^p(x)\frac{t^m}{m!}=\lambda(t)e^{tx}.$
+		\item $\displaystyle Tf(\alpha)=\sum_{m=0}^{M-1}\frac{B_m^p(\alpha)}{m!}f^{(m)}(0)
+			+\bigl\langle T^*K_M(\alpha,\cdot),f^{(M)}\bigr\rangle.$
+		\item $\displaystyle T[f(tx)](\alpha)\sim\sum_{m=0}^\infty\frac{B_m^p(\alpha)}{m!}f^{(m)}(0)t^m
+			\qquad(t\to+0).$
+	\end{enumerate}
+\end{thm}
+
+\newpage
+\begingroup
+\setlength{\abovedisplayskip}{2pt}
+\setlength{\belowdisplayskip}{2pt}
+\begin{ex}[Euler--Maclaurin]
+	$\displaystyle Tf(x)\coloneqq-\sum_{n=0}^\infty f'(x+n).$\par
+	$\scrS f(x)\coloneqq f(x+1)$, $\partial f(x)\coloneqq f'(x)$とおく.
+	ここで$\displaystyle\partial^{-1}f(x)=-\int_x^\infty f(y)\,dy$とする.
+	\begin{align}
+		T&=-\sum_{n=0}^\infty\scrS^n\partial=(\scrS-1)^{-1}\partial,\\
+		(T^{-1}f)(x)&=\partial^{-1}(\scrS-1)f(x)=\int_0^1 f(x+y)\,dy,\\
+		p(x)&=\mathbbm{1}_{[0,1)}(x),\\
+		Te^{tx}&=-\sum_{n=0}^\infty te^{t(x+n)}=\frac{t}{e^t-1}e^{tx}\qquad(\Re t<0).
+	\end{align}
+\end{ex}
+
+\begin{ex}[Euler--Boole]
+	$\displaystyle Tf(x)\coloneqq 2\sum_{n=0}^\infty(-1)^nf(x+n).$\par
+	\begin{align}
+		T&=2\sum_{n=0}^\infty(-1)^n\scrS^n=2(1+\scrS)^{-1},\\
+		(T^{-1})^*&=\frac12(1+\scrS)^*=\frac12(1+\scrS^{-1}),\\
+		p(x)&=\frac12(1+\scrS^{-1})\delta(x)
+			=\frac12\bigl(\delta(x)+\delta(x-1)\bigr),\\
+		Te^{tx}&=2\sum_{n=0}^\infty(-1)^ne^{t(x+n)}=\frac{2}{e^t+1}e^{tx}\qquad(\Re t<0).
+	\end{align}
+\end{ex}
+
+\begin{ex}[一般化Euler--Maclaurin和公式]
+	$k\in\Z_{>0}$, $C\colon\Z/k\Z\to\bbC$, $P(x)\in\bbC[x]$に対し
+	\begin{itemize}[itemsep=4pt]
+		\item $\displaystyle F(X)\coloneqq\sum_{n=0}^\infty C(n)P(n)X^n
+			=P\left(X\frac{d}{dX}\right)\left(\frac{1}{1-X^k}\sum_{n=0}^{k-1}C(n)X^n\right)\in\bbC(X)$,
+		\item $F\ne0$とし, $r\coloneqq-\ord_{X=1}F$, $c\coloneqq\displaystyle\lim_{t\to0}t^rF(e^t)$,
+		\item $T\coloneqq c^{-1}F(\scrS)\,\partial^r$
+	\end{itemize}
+	とおくと
+	\[
+		Te^{tx}=\frac{t^r F(e^t)}{c}e^{tx}\quad(\Re t<0),\qquad
+		\lim_{t\to0}\frac{t^rF(e^t)}{c}=1.
+	\]
+	$T$が\zcref{thm:operator}の仮定をみたすとき,
+	\[
+		T[f(tx)](\alpha)\sim\sum_{m=0}^\infty\frac{B_m^p(\alpha)}{m!}f^{(m)}(0)t^m
+		\qquad(t\to+0).
+	\]
+	関連する漸近展開については\hyperlink{ref-mur}{Murakami (2022), Proposition~5.4}を参照.
+\end{ex}
+
+\endgroup
+\small
+\noindent\textbf{参考文献}
+\begin{description}[leftmargin=2em,font=\normalfont]
+	\item[{[1]}] Borwein--Calkin--Manna, \href{https://doi.org/10.1080/00029890.2009.11920954}{\textit{Euler--Boole Summation Revisited}} (2009).
+	\item[{[2]}] 黒木玄, \href{https://genkuroki.github.io/documents/20170724EulerMaclaurin.pdf}{Euler--Maclaurinの和公式の一般化} (2017).
+	\item[{[3]}] \hypertarget{ref-mur}{Yuya Murakami}, \href{https://arxiv.org/abs/2205.01282}{\textit{Witten--Reshetikhin--Turaev invariants and homological blocks for plumbed homology spheres}}, arXiv:2205.01282 (2022), Proposition~5.4.
+\end{description}
+
+\end{document}
