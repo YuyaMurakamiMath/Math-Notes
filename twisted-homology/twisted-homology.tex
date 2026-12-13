@@ -58,9 +58,12 @@
 \end{dfn}
 
 \begin{rem}
-	(1) $X$が局所可縮のとき, \(\displaystyle
+	(1) $X$が局所可縮のとき,
+	\[
 		\{X\text{上の}R\text{局所系 }L\}
-		\overset{1:1}{\longleftrightarrow} \{X\text{上の}R\text{加群の局所定数層 }\calL\}.\)\par
+		\ \overset{1:1}{\longleftrightarrow}\ \{X\text{上の}R\text{加群の局所定数層 }\calL\}.
+	\]
+
 	写像の構成は以下の通り.
 	\begin{itemize}
 		\item $L\mapsto\calL$：
@@ -322,7 +325,10 @@
 			\node[w={(\x,.1)}] at (\x,.92) {$\s$};
 		}
 		\foreach \x in {3.25,10} \draw (\x,0) circle (.11);
-		\draw[->] (5.1,.36) -- node[above] {略記} (6.98,.36);
+		\draw[->] (5.1,.36) sin ++(.19,.075) cos ++(.19,-.075)
+			sin ++(.19,-.075) cos ++(.19,.075) sin ++(.19,.075) cos ++(.19,-.075)
+			sin ++(.19,-.075) cos ++(.19,.075) -- (6.98,.36);
+		\node[above] at (6.04,.44) {略記};
 	\end{tikzpicture}
 
 	\item 局所系$L$はパスに沿った輸送の規則.
@@ -347,7 +353,8 @@
 				\end{scope}
 			}
 			\node[w={(-.08,0)}] at (-.77,.35) {$s$};
-			\draw[->] (3.59,0) -- (5.05,0);
+			\draw[->] (3.59,0) sin ++(.19,.075) cos ++(.19,-.075)
+				sin ++(.19,-.075) cos ++(.19,.075) sin ++(.19,.075) cos ++(.19,-.075) -- (5.05,0);
 			\node[w={(8.74,.06)}] at (10.68,.64) {$L(\gamma')L(\gamma)(s)$};
 			\node at (10.68,0) {$\shortparallel$};
 			\node[w={(8.74,-.06)}] at (10.68,-.64) {$L(\delta)(s)$};
