@@ -8,4 +8,4 @@
 
 ## ノート一覧
 
-- [Twisted homology（PDF）](twisted-homology/twisted-homology.pdf)
+- [Twisted homology](twisted-homology/twisted-homology.pdf)
