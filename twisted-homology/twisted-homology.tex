@@ -706,7 +706,7 @@
 			\begin{scope}[xshift=\x cm]
 				\filldraw[draw=NoteBlue,fill=NoteBlue!5!white] (0,0) ellipse (2.39 and 1.53);
 				\foreach \p in {-1.06,1.06} \node[pt] at (\p,0) {};
-				\draw[->,NoteBlue] (0,-1.9) -- node[right] {$\cong$} (0,-3.28);
+				\draw[->,NoteBlue] (0,-1.9) -- node[right] {$\sim$} (0,-3.28);
 			\end{scope}
 		}
 		\coordinate (U) at (-.12,-.66);
@@ -734,9 +734,10 @@
 				\liftedFace{\x}
 			\end{scope}
 		}
-		\node[align=center,text=NoteMauve] (caption) at (4.1,-6.08)
+		\draw[->] (2.66,-6.18) -- node[above] {$\partial_2$} (4.43,-6.18);
+		\node[align=center,text=NoteMauve] (caption) at (3.55,-3.95)
 			{これは1階なので\\$t$倍に対応する.};
-		\draw[->,NoteMauve] (caption.north) to[bend left=14] (5.06,-4.94);
+		\draw[->,NoteMauve] (caption.south east) to[bend right=14] (5.06,-4.94);
 	\end{tikzpicture}
 \end{center}
 
